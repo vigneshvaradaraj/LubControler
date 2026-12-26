@@ -21,9 +21,8 @@ typedef struct
 extern debounce_t stIgnDebounce;
 extern debounce_t limit1Debounce;
 extern debounce_t limit2Debounce;
-extern debounce_t faultIndDebounce;
 
 void initDebounce(void);
-void debounceCount(void);
+void debounceCount(debounce_t* debounce);
 
 #endif /* DEBOUNCE_H_ */

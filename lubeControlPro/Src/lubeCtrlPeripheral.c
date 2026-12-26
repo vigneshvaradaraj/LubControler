@@ -26,6 +26,9 @@ void initLubeCtrlPeripheral(void)
 	//set FaultIndicator as output
 	GPIOA->MODER |= FAULT_INDICATOR;
 
+	//set PWM Pin as output
+	GPIOA->MODER |= (1u << 10u);
+
 }
 
 bool readStIGN(void)
@@ -77,5 +80,17 @@ void writeFaultIndicator(bool indicator)
 	else if(false == indicator)
 	{
 		GPIOA->BSRR |= (FAULT_INDICATOR + 16u);
+	}
+}
+
+void writePWMout(bool indicator)
+{
+	if(true == indicator)
+	{
+		GPIOA->BSRR |= PWM_OUT;
+	}
+	else if(false == indicator)
+	{
+		GPIOA->BSRR |= (PWM_OUT + 16u);
 	}
 }

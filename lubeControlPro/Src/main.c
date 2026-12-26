@@ -20,6 +20,8 @@
 #include "stm32f030x8.h"
 #include "lubeCtrlPreripheral.h"
 #include "led.h"
+#include "debounce.h"
+#include "timer.h"
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -60,7 +62,6 @@ void initSystemColck(void)
 	//Wait until HSE Enabled
 	while(!(RCC->CR & (0x1u << 1u)));
 
-	GPIOA->MODER |= (2u << 0u);
 }
 
 int main(void)
@@ -69,9 +70,31 @@ int main(void)
 	initSystemColck();
 	initAllLeds();
 	initLubeCtrlPeripheral();
-
+	initTimer();
+	initDebounce();
 	for(;;)
 	{
+		stIgnDebounce.instantVal = readStIGN();
+		limit1Debounce.instantVal = readLimit1();
+		limit2Debounce.instantVal = readLimit2();
 
+		if(true == stIgnDebounce.debounceVal)
+		{
+			writePWMout(true);
+		}
+		else if(false == stIgnDebounce.debounceVal)
+		{
+			writePWMout(false);
+		}
+
+		if(true == limit1Debounce.debounceVal)
+		{
+
+		}
+
+		if(true == limit2Debounce.debounceVal)
+		{
+
+		}
 	}
 }

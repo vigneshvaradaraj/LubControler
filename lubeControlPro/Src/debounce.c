@@ -11,7 +11,6 @@
 debounce_t stIgnDebounce;
 debounce_t limit1Debounce;
 debounce_t limit2Debounce;
-debounce_t faultIndDebounce;
 
 void initDebounce(void)
 {
@@ -33,16 +32,10 @@ void initDebounce(void)
 	limit2Debounce.debounceVal = 0;
 	limit2Debounce.debounceThreshold = LIMIT2_DEBOUNCE;
 
-	// init FAULT_INDICATOR_DEBOUNCE debounce
-	faultIndDebounce.instantVal = false;
-	faultIndDebounce.debounceVal = false;
-	faultIndDebounce.debounceVal = 0;
-	faultIndDebounce.debounceThreshold = FAULT_INDICATOR_DEBOUNCE;
-
 }
 
 
-void debounce(debounce_t* debounce) /*it should be called from an Timer ISR every 1 ms*/
+void debounce(debounce_t* debounce) /*it should be called from an Timer ISR every 10 ms*/
 {
 	if(debounce->instantVal != debounce->debounceVal)
 	{
